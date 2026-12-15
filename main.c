@@ -26,9 +26,17 @@ long double first_method(long double s, long double N)
     return sum;
 }
 
-long double second_method(long double s, long double N)
+int second_method(long double s, long double N, long double * ans)
 {
     unsigned char *composite = calloc(N+1, sizeof(*composite));
+
+    if (composite == NULL)
+    {
+        printf("Memory error, N = %Lf", N);
+        return -1;
+    }
+    
+
     long double rootN = ceill(powl(N, 0.5));
     for (int i = 2; i <= rootN; i++)
     {
@@ -53,14 +61,15 @@ long double second_method(long double s, long double N)
     }
 
     free(composite);
-    return product;
+    *ans = product;
+    return 0;
 }
 
 int main(void)
 {
     long double s, eps;
     puts("Enter s and accuracy:");
-    
+
     if (scanf("%Lf %Lf", &s, &eps) != 2)
     {
         puts("Enter two numbers, for example: 2 0.000001");
@@ -82,6 +91,10 @@ int main(void)
     if (N==-1) return 0;
 
     printf("First method: %Lf\n",first_method(s,N));
-    printf("Second method: %Lf\n",second_method(s,N));
+
+    long double second_m_ans;
+    if(second_method(s,N, &second_m_ans) == -1) return 0;
+
+    printf("Second method: %Lf\n", second_m_ans);
     return 0;
 }
