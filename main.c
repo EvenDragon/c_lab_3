@@ -1,10 +1,17 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#define MAX_N 100000000
 
 long double calculate_accuracy(long double s, long double eps)
 {
     long double N = ceill(powl(1/((s-1)*eps),(1/(s-1))));
+    if (N>MAX_N)
+    {
+        printf("There will be too much space in memory for my ltl programm xD\n");
+        return -1;
+    }
+    
     return N;
 }
 
@@ -53,7 +60,13 @@ int main(void)
 {
     long double s, eps;
     puts("Enter s and accuracy:");
-    scanf("%Lf %Lf", &s, &eps);
+    
+    if (scanf("%Lf %Lf", &s, &eps) != 2)
+    {
+        puts("Enter two numbers, for example: 2 0.000001");
+        return 1;
+    }
+
     if (s<=1)
     {
         puts("s must be greater than 1");
@@ -66,6 +79,7 @@ int main(void)
     }
 
     long double N = calculate_accuracy(s,eps);
+    if (N==-1) return 0;
 
     printf("First method: %Lf\n",first_method(s,N));
     printf("Second method: %Lf\n",second_method(s,N));
